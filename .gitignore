@@ -1,0 +1,10 @@
+# Arquivos compilados e objetos C++
+*.o
+servidor_pong
+server/servidor_pong
+
+# Ambientes virtuais Python e cache
+venv/
+__pycache__/
+*.pyc
+

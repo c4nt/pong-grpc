@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+service PongGame {
+  // Streaming Bidirecional: Ambos enviam e recebem ao mesmo tempo
+  rpc Conectar (stream PlayerInput) returns (stream GameState) {}
+}
+
+message PlayerInput {
+  string player_id = 1;
+  enum Move {
+    PARADO = 0;
+    CIMA = 1;
+    BAIXO = 2;
+  }
+  Move movimento = 2;
+}
+
+message GameState {
+  float ball_x = 1;
+  float ball_y = 2;
+  float left_paddle_y = 3;
+  float right_paddle_y = 4;
+  int32 score_left = 5;
+  int32 score_right = 6;
+}
